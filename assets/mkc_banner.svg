@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">MKC-Loss</title>
+  <desc id="desc">Morpho-Kinematic Constraint Loss for sparse curvilinear structure segmentation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="45" y1="22" x2="1155" y2="298" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142D52"/>
+      <stop offset="0.55" stop-color="#0A1D36"/>
+      <stop offset="1" stop-color="#071321"/>
+    </linearGradient>
+    <linearGradient id="curve" x1="38" y1="82" x2="1162" y2="242" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63E6FF" stop-opacity="0.95"/>
+      <stop offset="0.52" stop-color="#46C9D9" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#7B8CFF" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="1184" height="304" rx="34" fill="url(#bg)"/>
+  <path d="M28 249C105 249 126 185 194 185C259 185 277 244 344 244C413 244 441 175 514 175C584 175 604 226 675 226C752 226 772 149 850 149C919 149 963 222 1170 222" fill="none" stroke="url(#curve)" stroke-width="6" stroke-linecap="round" opacity="0.74"/>
+  <path d="M194 185C181 147 196 112 235 84" fill="none" stroke="#63E6FF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <path d="M514 175C503 133 523 96 564 73" fill="none" stroke="#55D8EC" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+  <path d="M850 149C835 116 845 86 884 61" fill="none" stroke="#7B8CFF" stroke-width="4" stroke-linecap="round" opacity="0.82"/>
+  <g fill="#8EEFFF">
+    <circle cx="28" cy="249" r="6"/><circle cx="235" cy="84" r="6"/><circle cx="344" cy="244" r="6"/>
+  </g>
+  <g fill="#8797FF">
+    <circle cx="564" cy="73" r="6"/><circle cx="884" cy="61" r="6"/><circle cx="1170" cy="222" r="6"/>
+  </g>
+  <rect x="68" y="58" width="172" height="172" rx="40" fill="#0B203A" stroke="#5BDDEC" stroke-width="2"/>
+  <text x="154" y="143" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="700" text-anchor="middle" letter-spacing="2">MKC</text>
+  <text x="154" y="193" fill="#A8F1FF" font-family="Arial, Helvetica, sans-serif" font-size="45" text-anchor="middle">∞</text>
+  <text x="292" y="112" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="61" font-weight="700">MKC-Loss</text>
+  <text x="294" y="159" fill="#B9D9EC" font-family="Arial, Helvetica, sans-serif" font-size="26">Geometric supervision beyond pixel overlap</text>
+  <text x="294" y="198" fill="#86A9BF" font-family="Arial, Helvetica, sans-serif" font-size="20">Connectivity · Local caliber · Boundary regularity</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="294" y="226" width="82" height="32" rx="16" fill="#133B53"/><text x="335" y="248" fill="#9AF3FF">2D + 3D</text>
+    <rect x="388" y="226" width="126" height="32" rx="16" fill="#243257"/><text x="451" y="248" fill="#B8C1FF">PLUG-AND-PLAY</text>
+    <rect x="526" y="226" width="184" height="32" rx="16" fill="#153B43"/><text x="618" y="248" fill="#9DEBDD">ZERO INFERENCE COST</text>
+  </g>
+</svg>
