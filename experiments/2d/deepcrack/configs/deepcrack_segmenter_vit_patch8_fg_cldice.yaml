@@ -1,0 +1,58 @@
+dataset:
+  root: $MKC_DATA_ROOT/RS/DeepCrack
+  image_dir: image
+  mask_dir: label
+  split_json: splits/split_seed42.json
+  split_ratio: 0.9
+  seed: 42
+  num_classes: 2
+  mask_values: [0, 255]
+  class_names: ["bg", "crack"]
+
+input:
+  in_channels: 3
+  patch_size: [256, 384]
+  train_samples_per_image: 1
+  val_mode: "direct"
+  val_stride_ratio: 0.5
+
+model:
+  name: "segmenter_vit"
+  image_size: [256, 384]
+  patch_size: 8
+  d_model: 384
+  n_layers: 12
+  n_heads: 6
+  dropout: 0.1
+  drop_path_rate: 0.0
+  decoder: "mask_transformer"
+  decoder_layers: 2
+  pretrained: true
+  pretrained_model: "vit_small_patch8_224.dino"
+
+train:
+  epochs: 200
+  batch_size: 2
+  num_workers: 0
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+  eval_every: 1
+  save_every: 1
+
+loss:
+  name: "dice_ce_cldice"
+  w_dice: 1.0
+  w_ce: 1.0
+  dice_ignore_background: true
+  ce_class_weights: [0.1, 2.0]
+  use_cldice: true
+  w_cldice: 0.15
+
+log:
+  exp_name: "deepcrack_segmenter_vit_patch8_fg_cldice"
+  out_dir: "outputs"
+  use_tensorboard: true
+  csv_log: true

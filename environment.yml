@@ -1,0 +1,9 @@
+name: mkc-loss
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip>=23.2
+  - pip:
+      - -r requirements.txt
+      - pytest>=7.4

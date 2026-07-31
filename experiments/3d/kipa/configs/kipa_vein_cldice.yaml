@@ -1,0 +1,69 @@
+dataset:
+  image_root: $MKC_DATA_ROOT/medical/KiPA2022/image
+  label_root: $MKC_DATA_ROOT/medical/KiPA2022/label
+  split_json: splits/kipa2022_cv5.json
+  fold: 0
+  seed: 42
+  num_classes: 2
+  mask_values: [0, 1, 2, 3, 4]
+  positive_values: [1]
+  class_names: ["bg", "vein"]
+
+model:
+  in_channels: 1
+  num_classes: 2
+  base_ch: 32
+  depth: 5
+  norm: "instance"
+  dropout: 0.0
+
+input:
+  patch_size: [128, 128, 96]
+  train_samples_per_volume: 8
+  foreground_sample_prob: 0.95
+  sw_overlap: 0.5
+
+preprocess:
+  intensity_clip: [0.0, 1800.0]
+  zscore: true
+
+train:
+  epochs: 200
+  batch_size: 2
+  num_workers: 2
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+  eval_every: 1
+  save_every: 1
+
+loss:
+  name: "dice_ce_cldice"
+  w_dice: 1.0
+  w_ce: 1.0
+  alpha: 1.0
+  use_cldice: true
+  w_cldice: 1.0
+  beta: 0.02
+  gamma: 0.05
+
+selection:
+  val_selection_metric: "composite"
+  composite_weights:
+    cldice: 0.40
+    dice: 0.35
+    iou: 0.25
+  min_dice_margin: 0.003
+  min_iou_margin: 0.003
+
+metrics:
+  compute_hd95: true
+  hd95_empty_value: 1000.0
+
+log:
+  exp_name: "kipa_vein_unet3d_cldice"
+  out_dir: "outputs"
+  use_tensorboard: true
+  csv_log: true

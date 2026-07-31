@@ -1,0 +1,47 @@
+{
+  "protocol": "smileuhura2_cv5_v1",
+  "supervised_cases": [
+    "sub004",
+    "sub005",
+    "sub008",
+    "sub009",
+    "sub011",
+    "sub012",
+    "sub014",
+    "sub015",
+    "sub018",
+    "sub019"
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "train": ["sub011", "sub012", "sub014", "sub015", "sub018", "sub019"],
+      "val": ["sub008", "sub009"],
+      "test": ["sub004", "sub005"]
+    },
+    {
+      "fold": 1,
+      "train": ["sub004", "sub005", "sub014", "sub015", "sub018", "sub019"],
+      "val": ["sub011", "sub012"],
+      "test": ["sub008", "sub009"]
+    },
+    {
+      "fold": 2,
+      "train": ["sub004", "sub005", "sub008", "sub009", "sub018", "sub019"],
+      "val": ["sub014", "sub015"],
+      "test": ["sub011", "sub012"]
+    },
+    {
+      "fold": 3,
+      "train": ["sub004", "sub005", "sub008", "sub009", "sub011", "sub012"],
+      "val": ["sub018", "sub019"],
+      "test": ["sub014", "sub015"]
+    },
+    {
+      "fold": 4,
+      "train": ["sub008", "sub009", "sub011", "sub012", "sub014", "sub015"],
+      "val": ["sub004", "sub005"],
+      "test": ["sub018", "sub019"]
+    }
+  ]
+}

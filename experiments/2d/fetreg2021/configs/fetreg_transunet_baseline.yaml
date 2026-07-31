@@ -1,0 +1,72 @@
+dataset:
+  root: $MKC_DATA_ROOT/FetReg2021_dataset
+  manifest_path: cv5/all_paired.csv
+  split_json: splits/fetreg_vessel_cv5_video_seed42.json
+  exclude_empty_masks: false
+  fold: 0
+  n_folds: 5
+  seed: 42
+  num_classes: 2
+  class_names:
+  - bg
+  - vessel
+  mask_binarize_mode: nonzero
+input:
+  in_channels: 3
+  patch_size:
+  - 512
+  - 512
+  train_samples_per_image: 1
+  val_samples_per_image: 1
+  foreground_sample_prob: 0.9
+  val_mode: direct
+  val_full_image: true
+  val_stride_ratio: 0.5
+  augment: true
+model:
+  base_ch: 24
+  name: transunet
+  image_size:
+  - 512
+  - 512
+  transformer_layers: 4
+  transformer_heads: 8
+  mlp_ratio: 4.0
+  dropout: 0.1
+sampling:
+  use_weighted_nonempty_sampler: false
+  target_nonempty_fraction: 0.5
+train:
+  epochs: 200
+  batch_size: 4
+  num_workers: 0
+  cpu_threads: 2
+  lr: 0.001
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  amp: true
+  eval_every: 5
+  save_every: 5
+  mkc_warmup_epochs: 10
+  mkc_ramp_epochs: 30
+selection:
+  val_selection_metric: nonempty_composite_score
+  composite_weights:
+    dice: 0.55
+    iou: 0.45
+metrics:
+  compute_cldice: false
+  compute_hd95: false
+  final_compute_cldice: true
+  final_compute_hd95: true
+  hd95_empty_value: 1000.0
+loss:
+  name: dice_ce
+  w_dice: 1.0
+  w_ce: 1.0
+  use_cldice: false
+log:
+  out_dir: outputs
+  exp_name: fetreg_transunet_baseline
+  csv_log: true

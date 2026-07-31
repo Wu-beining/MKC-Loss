@@ -1,0 +1,62 @@
+dataset:
+  root: $MKC_DATA_ROOT/medical/HiPas_nnUNet
+  layout: nnunet_single_dir
+  split_json: splits/split_seed42.json
+  split_ratio: 0.9
+  seed: 42
+  num_classes: 3
+  mask_values: [0, 1, 2]
+  class_names: ["bg", "artery", "vein"]
+
+model:
+  in_channels: 1
+  num_classes: 3
+  base_ch: 32
+  depth: 5
+  norm: "instance"   # batch | instance
+  dropout: 0.0
+
+input:
+  patch_size: [96, 96, 96]   # [D, H, W]
+  train_samples_per_volume: 2
+  foreground_sample_prob: 0.7
+  sw_overlap: 0.5
+
+preprocess:
+  hu_clip: [-1000, 600]
+  zscore: true
+
+train:
+  epochs: 200
+  batch_size: 4
+  num_workers: 4
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+  eval_every: 5
+  save_every: 5
+  mkc_warmup_epochs: 15
+  mkc_ramp_epochs: 45
+
+loss:
+  name: "mkc"
+  w_dice: 1.0
+  use_cldice: false
+  w_cldice: 0.0
+
+  # reserved fields for future mkc
+  alpha: 1.0
+  beta: 0.05
+  gamma: 0.05
+
+metrics:
+  compute_hd95: true
+  hd95_empty_value: 1000.0
+
+log:
+  exp_name: "hipas3d_mkc_g0.05_b0.05_w15_r45"
+  out_dir: "outputs"
+  use_tensorboard: true
+  csv_log: true

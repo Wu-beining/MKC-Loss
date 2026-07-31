@@ -1,0 +1,76 @@
+dataset:
+  image_root: $MKC_DATA_ROOT/medical/ATM2022
+  label_root: $MKC_DATA_ROOT/medical/ATM2022
+  split_json: splits/atm2022_cv5.json
+  fold: 0
+  seed: 42
+  final_eval_split: "val"
+  num_classes: 2
+  skip_mask_value_scan: true
+  cache_cases_train: false
+  cache_cases_val: false
+  use_preprocessed_cache: true
+  preprocessed_cache_root: data/atm2022_fast_cache_f16_mkc_s0p50
+  mask_values: [0, 1]
+  positive_values: [1]
+  class_names: ["bg", "airway"]
+
+model:
+  in_channels: 1
+  num_classes: 2
+  base_ch: 32
+  depth: 5
+  norm: "instance"
+  dropout: 0.0
+
+input:
+  patch_size: [160, 160, 128]
+  train_samples_per_volume: 6
+  foreground_sample_prob: 0.97
+  sw_overlap: 0.5
+
+preprocess:
+  intensity_clip: [-1000.0, 600.0]
+  zscore: true
+
+train:
+  epochs: 200
+  batch_size: 1
+  num_workers: 0
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+  eval_every: 5
+  save_every: 5
+  early_stopping_patience: 50
+
+loss:
+  name: "dice_ce"
+  w_dice: 1.0
+  w_ce: 1.0
+  use_cldice: false
+  w_cldice: 0.0
+  alpha: 1.0
+  beta: 0.02
+  gamma: 0.05
+
+selection:
+  val_selection_metric: "composite"
+  composite_weights:
+    cldice: 0.40
+    dice: 0.35
+    iou: 0.25
+  min_dice_margin: 0.003
+  min_iou_margin: 0.003
+
+metrics:
+  compute_hd95: true
+  hd95_empty_value: 1000.0
+
+log:
+  exp_name: "atm_unet3d_baseline"
+  out_dir: "outputs"
+  use_tensorboard: true
+  csv_log: true

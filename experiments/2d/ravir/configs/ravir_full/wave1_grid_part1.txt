@@ -1,0 +1,5 @@
+configs/ravir_full/ravir_full_mkc_grid_g0p02_b0p005.yaml
+configs/ravir_full/ravir_full_mkc_grid_g0p02_b0p01.yaml
+configs/ravir_full/ravir_full_mkc_grid_g0p02_b0p02.yaml
+configs/ravir_full/ravir_full_mkc_grid_g0p02_b0p05.yaml
+configs/ravir_full/ravir_full_mkc_grid_g0p05_b0p005.yaml

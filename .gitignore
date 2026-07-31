@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environments and editors
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Experiment artifacts
+outputs/
+**/outputs/
+checkpoints/
+**/checkpoints/
+wandb/
+**/wandb/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.log
+
+# Data and caches
+data/
+datasets/
+**/mkc_cache/
+**/preprocessed_cache/

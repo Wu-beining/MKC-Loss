@@ -1,0 +1,48 @@
+dataset:
+  root: $MKC_DATA_ROOT/plant/HALVS_DATASET_with_annotation
+  train_image_dir: train/img
+  train_mask_dir: train/mask
+  val_image_dir: val/img
+  val_mask_dir: val/mask
+  split_json: splits/halvs_official_split.json
+  seed: 42
+  num_classes: 2
+  mask_values: [0, 1]
+  class_names: ['bg', 'vein']
+  mask_binarize_mode: 'nonzero'
+  max_train_fg_ratio: 0.25
+
+input:
+  in_channels: 3
+  patch_size: [512, 512]
+  train_samples_per_image: 8
+  val_mode: 'sliding_window'
+  val_stride_ratio: 0.5
+  foreground_crop_prob: 0.75
+  foreground_crop_min_ratio: 0.01
+  foreground_crop_num_trials: 8
+
+train:
+  epochs: 200
+  batch_size: 4
+  num_workers: 4
+  lr: 0.001
+  weight_decay: 0.0001
+  optimizer: 'adamw'
+  scheduler: 'cosine'
+  amp: true
+  eval_every: 1
+  save_every: 1
+
+loss:
+  name: 'dice_ce'
+  w_dice: 1.0
+  w_ce: 1.0
+  use_cldice: false
+  w_cldice: 0.0
+
+log:
+  exp_name: 'halvs_unet_baseline_tuned'
+  out_dir: 'outputs'
+  use_tensorboard: true
+  csv_log: true

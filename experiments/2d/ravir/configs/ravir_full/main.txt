@@ -1,0 +1,4 @@
+configs/ravir_full/ravir_full_unet_baseline.yaml
+configs/ravir_full/ravir_full_unet_cldice.yaml
+configs/ravir_full/ravir_full_unet_cape.yaml
+configs/ravir_full/ravir_full_unet_mkc.yaml

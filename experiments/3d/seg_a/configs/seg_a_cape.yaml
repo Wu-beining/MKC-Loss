@@ -1,0 +1,94 @@
+dataset:
+  root: $MKC_DATA_ROOT/medical/SEG_A
+  subsets: ["Dongyang", "KiTS", "Rider"]
+  split_json: splits/seg_a_cv5_source_seed42.json
+  fold: 0
+  seed: 42
+  final_eval_split: "val"
+  num_classes: 2
+  skip_mask_value_scan: true
+  train_val_max_cases: 6
+  cache_cases_train: true
+  cache_cases_val: false
+  mask_values: [0, 1]
+  positive_values: [1]
+  class_names: ["bg", "aorta"]
+
+model:
+  in_channels: 1
+  num_classes: 2
+  base_ch: 24
+  depth: 5
+  norm: "instance"
+  dropout: 0.0
+
+input:
+  patch_size: [64, 160, 160]
+  train_samples_per_volume: 4
+  foreground_sample_prob: 0.95
+  sw_overlap: 0.5
+
+preprocess:
+  intensity_clip: [-2000.0, 4095.0]
+  clip_mode: "percentile"
+  percentile_clip: [0.5, 99.5]
+  zscore: true
+  target_spacing: [2.0, 1.0, 1.0]
+  resample_mode_image: "linear"
+
+train:
+  epochs: 200
+  batch_size: 2
+  num_workers: 0
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+  torch_num_threads: 2
+  eval_every: 10
+  save_every: 10
+
+loss:
+  name: "dice_ce_cape"
+  w_dice: 1.0
+  w_ce: 1.0
+  w_cape: 0.03
+  cape_window_size: 96
+  cape_dilation_radius: 6
+  cape_shifting_radius: 3
+  cape_max_paths_per_window: 1
+  cape_max_windows_per_image: 1
+  cape_simplify_graph: true
+  cape_warmup_steps: 300
+  cape_every: 8
+  cape_foreground_class: 1
+  cape_max_slices_per_volume: 2
+  cape_min_foreground_pixels: 24
+  use_cldice: false
+  w_cldice: 0.0
+  alpha: 1.0
+  beta: 0.02
+  gamma: 0.05
+
+selection:
+  val_selection_metric: "composite"
+  composite_weights:
+    cldice: 0.0
+    dice: 0.55
+    iou: 0.45
+  min_dice_margin: 0.003
+  min_iou_margin: 0.003
+
+metrics:
+  compute_cldice: false
+  compute_hd95: false
+  final_compute_cldice: true
+  final_compute_hd95: true
+  hd95_empty_value: 1000.0
+
+log:
+  exp_name: "seg_a_unet3d_cape"
+  out_dir: "outputs"
+  use_tensorboard: true
+  csv_log: true

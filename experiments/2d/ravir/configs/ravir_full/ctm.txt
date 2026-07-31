@@ -1,0 +1,5 @@
+configs/ravir_full/ravir_full_mkc_ctm_sigma0p0.yaml
+configs/ravir_full/ravir_full_mkc_ctm_sigma0p3.yaml
+configs/ravir_full/ravir_full_mkc_ctm_sigma0p5.yaml
+configs/ravir_full/ravir_full_mkc_ctm_sigma0p7.yaml
+configs/ravir_full/ravir_full_mkc_ctm_sigma1p0.yaml

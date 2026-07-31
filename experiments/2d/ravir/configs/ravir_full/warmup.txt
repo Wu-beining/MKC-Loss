@@ -1,0 +1,5 @@
+configs/ravir_full/ravir_full_mkc_schedule_w0_r0.yaml
+configs/ravir_full/ravir_full_mkc_schedule_w5_r15.yaml
+configs/ravir_full/ravir_full_mkc_schedule_w10_r30.yaml
+configs/ravir_full/ravir_full_mkc_schedule_w20_r60.yaml
+configs/ravir_full/ravir_full_mkc_schedule_w30_r90.yaml

@@ -1,0 +1,77 @@
+dataset:
+  image_root: $MKC_DATA_ROOT/medical/smile_uhura/SMILEUHURA1
+  label_root: $MKC_DATA_ROOT/medical/smile_uhura/SMILEUHURA2
+  split_json: splits/smileuhura2_cv5.json
+  fold: 0
+  seed: 42
+  num_classes: 2
+  mask_values: [0, 1]
+  class_names: ["bg", "fg"]
+
+model:
+  in_channels: 1
+  num_classes: 2
+  base_ch: 32
+  depth: 5
+  norm: "instance"
+  dropout: 0.0
+
+input:
+  patch_size: [160, 224, 96]
+  train_samples_per_volume: 8
+  foreground_sample_prob: 0.9
+  sw_overlap: 0.5
+
+preprocess:
+  intensity_clip: [0.0, 1800.0]
+  zscore: true
+
+train:
+  epochs: 200
+  batch_size: 1
+  num_workers: 2
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  amp: true
+  eval_every: 1
+  save_every: 1
+
+loss:
+  name: "dice_ce_cape"
+  w_dice: 1.0
+  w_ce: 1.0
+  w_cape: 0.03
+  cape_window_size: 96
+  cape_dilation_radius: 6
+  cape_shifting_radius: 3
+  cape_max_paths_per_window: 1
+  cape_max_windows_per_image: 1
+  cape_simplify_graph: true
+  cape_warmup_steps: 300
+  cape_every: 8
+  cape_foreground_class: 1
+  cape_max_slices_per_volume: 2
+  cape_min_foreground_pixels: 24
+  use_cldice: false
+  w_cldice: 0.0
+
+selection:
+  val_selection_metric: "composite"
+  composite_weights:
+    cldice: 0.40
+    dice: 0.35
+    iou: 0.25
+  min_dice_margin: 0.003
+  min_iou_margin: 0.003
+
+metrics:
+  compute_hd95: true
+  hd95_empty_value: 1000.0
+
+log:
+  exp_name: "smile_unet3d_cape"
+  out_dir: "outputs"
+  use_tensorboard: true
+  csv_log: true

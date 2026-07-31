@@ -1,0 +1,3 @@
+configs/ravir_full/ravir_full_mkc_kernel_cauchy.yaml
+configs/ravir_full/ravir_full_mkc_kernel_gaussian.yaml
+configs/ravir_full/ravir_full_mkc_kernel_yukawa.yaml

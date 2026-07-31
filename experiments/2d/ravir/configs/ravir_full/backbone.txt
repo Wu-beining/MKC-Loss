@@ -1,0 +1,4 @@
+configs/ravir_full/ravir_full_transunet_baseline.yaml
+configs/ravir_full/ravir_full_transunet_cldice.yaml
+configs/ravir_full/ravir_full_transunet_cape.yaml
+configs/ravir_full/ravir_full_transunet_mkc.yaml

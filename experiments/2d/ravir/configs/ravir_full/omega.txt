@@ -1,0 +1,5 @@
+configs/ravir_full/ravir_full_mkc_omega_inverse_l0p1.yaml
+configs/ravir_full/ravir_full_mkc_omega_inverse_l0p2.yaml
+configs/ravir_full/ravir_full_mkc_omega_inverse_l0p5.yaml
+configs/ravir_full/ravir_full_mkc_omega_exp_l0p1.yaml
+configs/ravir_full/ravir_full_mkc_omega_exp_l0p2.yaml

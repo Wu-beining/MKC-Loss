@@ -1,0 +1,65 @@
+dataset:
+  root: $MKC_DATA_ROOT/medical/RAVIR Dataset/train
+  image_dir: training_images
+  mask_dir: training_masks
+  split_json: splits/split_seed42.json
+  split_ratio: 0.9
+  seed: 42
+  num_classes: 3
+  mask_values:
+  - 0
+  - 128
+  - 255
+  class_names:
+  - bg
+  - artery
+  - vein
+input:
+  in_channels: 1
+  patch_size:
+  - 256
+  - 256
+  train_samples_per_image: 8
+  val_mode: sliding_window
+  val_stride_ratio: 0.5
+model:
+  name: unet
+train:
+  epochs: 200
+  batch_size: 16
+  num_workers: 0
+  lr: 0.001
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  amp: true
+  eval_every: 1
+  save_every: 1
+  mkc_warmup_epochs: 10
+  mkc_ramp_epochs: 30
+metrics:
+  compute_cldice: false
+  compute_hd95: false
+  final_compute_cldice: true
+  final_compute_hd95: true
+  hd95_empty_value: 1000.0
+loss:
+  name: mkc
+  w_dice: 1.0
+  alpha: 1.0
+  gamma: 0.1
+  beta: 0.05
+  mkc_kernel: cauchy
+  mkc_sigma: 0.5
+  mkc_lambda: 1.0
+  mkc_omega_mode: inverse
+  mkc_omega_lambda: 0.2
+  mkc_ctm_smooth_sigma: 0.5
+  ignore_background: true
+  use_cldice: false
+  w_cldice: 0.0
+log:
+  exp_name: ravir_full_mkc_schedule_w10_r30
+  out_dir: outputs
+  use_tensorboard: true
+  csv_log: true
