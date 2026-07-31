@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">MKC-Loss logo</title>
+  <desc id="desc">A branching curvilinear network surrounding the MKC monogram and infinity symbol.</desc>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142A4C"/>
+      <stop offset="1" stop-color="#071322"/>
+    </linearGradient>
+    <linearGradient id="line" x1="44" y1="40" x2="220" y2="216" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#63E6FF"/>
+      <stop offset="1" stop-color="#7B8CFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <path d="M28 174C58 174 60 144 88 144C115 144 119 176 146 176C176 176 181 140 228 140" fill="none" stroke="url(#line)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M87 144C76 119 81 93 104 73" fill="none" stroke="#63E6FF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M146 176C143 150 156 123 181 105" fill="none" stroke="#7B8CFF" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="28" cy="174" r="7" fill="#63E6FF"/>
+  <circle cx="104" cy="73" r="7" fill="#63E6FF"/>
+  <circle cx="181" cy="105" r="7" fill="#7B8CFF"/>
+  <circle cx="228" cy="140" r="7" fill="#7B8CFF"/>
+  <text x="128" y="112" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" text-anchor="middle" letter-spacing="2">MKC</text>
+  <text x="128" y="148" fill="#A8F1FF" font-family="Arial, Helvetica, sans-serif" font-size="39" text-anchor="middle">∞</text>
+</svg>

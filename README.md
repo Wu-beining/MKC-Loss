@@ -1,66 +1,121 @@
 <p align="center">
-  <h1 align="center">One Loss for Thin Structures</h1>
+  <img src="assets/mkc_banner.svg" alt="MKC-Loss — geometric supervision beyond pixel overlap" width="100%"/>
 </p>
+
+<h1 align="center">MKC-Loss</h1>
 
 <p align="center">
   <strong>Morpho-Kinematic Constraint Loss for Sparse Curvilinear Structure Segmentation</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AAAI-2027-blue" alt="AAAI 2027"/>
-  <img src="https://img.shields.io/badge/Python-3.9%2B-green" alt="Python 3.9+"/>
-  <img src="https://img.shields.io/badge/PyTorch-2.1%2B-red" alt="PyTorch 2.1+"/>
-  <img src="https://img.shields.io/badge/2D%20%2B%203D-supported-purple" alt="2D and 3D"/>
+  A plug-and-play geometric loss that preserves connectivity, local caliber,<br/>
+  and boundary regularity for thin structures across domains.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Paper-Under%20Review-blue" alt="Paper under review"/>
+  <img src="https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.1+"/>
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+"/>
+  <img src="https://img.shields.io/badge/2D%20%2B%203D-supported-6C63FF" alt="2D and 3D"/>
+  <img src="https://img.shields.io/badge/Inference%20overhead-zero-16A085" alt="Zero inference overhead"/>
+  <a href="https://github.com/Wu-beining/MKC-Loss/actions/workflows/tests.yml"><img src="https://github.com/Wu-beining/MKC-Loss/actions/workflows/tests.yml/badge.svg" alt="Tests"/></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT License"/>
 </p>
 
-## Overview
-
-**MKC Loss** is a geometry-aware objective for segmenting sparse curvilinear and network-like structures such as vessels, airways, roads, rivers, leaf veins, and cracks. It converts binary-mask supervision into continuous geometric fields and jointly preserves connectivity, local caliber, and boundary regularity.
-
-The loss combines the standard Dice and cross-entropy terms with two complementary constraints:
-
-- **Spatially Adaptive Cross-Morphology Consistency (SACMC)** reweights skeleton supervision using local thickness, giving fine branches stronger protection.
-- **Orthogonal Tangential Gradient Consistency (OTGC)** penalizes axial oscillation and implausible deformation along curvilinear structures.
-
-Label-side geometry can be precomputed offline. MKC is backbone-agnostic, works for both 2D and 3D segmentation, and adds no inference-time computation.
-
-## Method
-
 <p align="center">
-  <img src="assets/method_overview.png" alt="Overview of the MKC Loss" width="100%"/>
+  <a href="#quick-usage"><strong>Quick usage</strong></a> ·
+  <a href="#benchmark-suite"><strong>Benchmarks</strong></a> ·
+  <a href="docs/DATASETS.md"><strong>Datasets</strong></a> ·
+  <a href="docs/REPRODUCIBILITY.md"><strong>Reproducibility</strong></a>
 </p>
 
-The total training objective is
+<p align="center">
+  <img src="assets/method_overview.png" alt="Overview of the MKC-Loss method" width="100%"/>
+</p>
+
+## Why MKC?
+
+Thin structures are everywhere: **vessels, airways, roads, rivers, cracks, and leaf veins**. They occupy only a small fraction of an image, yet a single missing branch can change the meaning of the entire prediction.
+
+Conventional region-based losses such as Dice and cross-entropy mainly optimize pixel overlap. They often struggle to preserve:
+
+- ✅ long-range connectivity;
+- ✅ fine and low-contrast branches;
+- ✅ consistent local thickness;
+- ✅ smooth geometric evolution along a structure.
+
+> **MKC introduces geometric supervision beyond pixel overlap.**
+
+## From Pixel Similarity to Geometric Consistency
+
+MKC converts mask supervision into continuous geometric fields and optimizes three complementary geometric views:
+
+| Component | Role |
+|---|---|
+| **Continuous Distance Potential Field (CDPF)** | Converts prediction probabilities into a differentiable, boundary-aware geometric field. |
+| **Continuous Thickness Map (CTM)** | Encodes local caliber through skeleton-aware medial-axis radii. |
+| **Morpho-Kinematic Constraints** | Protects fine branches and suppresses implausible axial deformation. |
+
+The complete objective is
 
 $$
 \mathcal{L}_{\mathrm{total}} = \mathcal{L}_{\mathrm{Dice}} + \alpha\mathcal{L}_{\mathrm{CE}} + \gamma\mathcal{L}_{\mathrm{SACMC}} + \beta\mathcal{L}_{\mathrm{OTGC}}.
 $$
 
-The prediction-side **Continuous Distance Potential Field (CDPF)** provides differentiable boundary-aware geometry. The label-side **Continuous Thickness Map (CTM)** propagates medial-axis radii into the foreground and makes local structure caliber explicit.
+- **Spatially Adaptive Cross-Morphology Consistency (SACMC)** uses local thickness to strengthen supervision on delicate branches.
+- **Orthogonal Tangential Gradient Consistency (OTGC)** encourages smooth evolution along curvilinear structures.
+
+Label-side skeleton and thickness fields can be precomputed offline. MKC changes training supervision only and adds no parameters or operations at inference time.
+
+## Highlights
+
+| | |
+|---|---|
+| **🌐 Universal**<br/>One loss for 2D and 3D sparse structures across medical imaging, remote sensing, plant phenotyping, and industrial inspection. | **🔌 Plug-and-play**<br/>Compatible with existing segmentation architectures and usable as a drop-in PyTorch loss. |
+| **⚡ Zero inference overhead**<br/>All geometric constraints are applied during training; the deployed network remains unchanged. | **🧪 Broad validation**<br/>Evaluated on 13 public datasets and 15 task-specific benchmarks. |
 
 ## Benchmark Suite
 
-We evaluate MKC on **15 tasks from 13 public datasets** across medical imaging, remote sensing, plant phenotyping, and industrial inspection.
+<table>
+  <tr>
+    <td align="center"><strong>13</strong><br/>public datasets</td>
+    <td align="center"><strong>15</strong><br/>segmentation tasks</td>
+    <td align="center"><strong>2D + 3D</strong><br/>unified formulation</td>
+    <td align="center"><strong>4</strong><br/>application domains</td>
+  </tr>
+</table>
 
 <p align="center">
-  <img src="assets/benchmark_suite.png" alt="Datasets used in the MKC benchmark" width="100%"/>
+  <img src="assets/benchmark_suite.png" alt="MKC benchmark suite across 13 public datasets" width="100%"/>
 </p>
 
-| Dimension | Tasks |
+| Domain | Benchmarks |
 |---|---|
-| 2D | DeepCrack, NCCD-PF, HALVS, RAVIR, FetReg2021, Global-Scale, RiverScope |
-| 3D | ATM22, KiPA artery, KiPA vein, HiPaS artery, HiPaS vein, MSD Hepatic Vessel, SEG.A Aorta, SMILE-UHURA |
+| **Medical imaging** | RAVIR, FetReg2021, ATM22, KiPA artery/vein, HiPaS artery/vein, MSD Hepatic Vessel, SEG.A Aorta, SMILE-UHURA |
+| **Remote sensing** | Global-Scale roads, RiverScope |
+| **Industrial inspection** | DeepCrack, NCCD-PF |
+| **Plant phenotyping** | HALVS leaf veins |
 
-Dataset preparation, expected paths, split sizes, and patch settings are documented in [docs/DATASETS.md](docs/DATASETS.md).
+Detailed acquisition sources, split protocols, expected layouts, and patch settings are provided in [docs/DATASETS.md](docs/DATASETS.md).
 
-## Qualitative Results
+## Representative Improvements
+
+| Dataset | Metric | Dice/CE | MKC-S4 |
+|---|---:|---:|---:|
+| ATM22 | Dice ↑ | 0.8533 | **0.9472** |
+| ATM22 | clDice ↑ | 0.8361 | **0.9315** |
+| KiPA renal vein | Dice ↑ | 0.744 | **0.790** |
+| SMILE-UHURA | Dice ↑ | 0.7926 | **0.8479** |
+
+> MKC consistently improves thin-branch preservation while reducing topology-breaking artifacts.
 
 <p align="center">
-  <img src="assets/qualitative_results.png" alt="Qualitative comparison on 2D and 3D tasks" width="100%"/>
+  <img src="assets/qualitative_results.png" alt="Qualitative comparison on representative 2D and 3D benchmarks" width="100%"/>
 </p>
 
-MKC improves thin-branch continuity while reducing abnormal dilation, constriction, and jagged boundaries. The reported sensitivity variants correspond to the experiment records included in this repository:
+<details>
+<summary><strong>Reported sensitivity variants</strong></summary>
 
 | Variant | $\gamma$ (SACMC) | $\beta$ (OTGC) |
 |---|---:|---:|
@@ -69,34 +124,7 @@ MKC improves thin-branch continuity while reducing abnormal dilation, constricti
 | MKC-S3 | 0.10 | 0.02 |
 | MKC-S4 | 0.12 | 0.02 |
 
-Representative improvements over Dice/CE include:
-
-| Task | Metric | Dice/CE | MKC-S4 |
-|---|---:|---:|---:|
-| ATM22 | Dice | 0.8533 | **0.9472** |
-| ATM22 | clDice | 0.8361 | **0.9315** |
-| KiPA renal vein | Dice | 0.744 | **0.790** |
-| SMILE-UHURA | Dice | 0.7926 | **0.8479** |
-
-## Repository Structure
-
-```text
-MKC-Loss/
-├── assets/                  # Figures used in this README
-├── mkc_loss/                # Standalone 2D/3D MKC implementation
-├── experiments/
-│   ├── 2d/                 # Seven 2D benchmark projects
-│   └── 3d/                 # Six 3D dataset projects (eight tasks)
-├── docs/
-│   ├── DATASETS.md          # Dataset layouts and benchmark settings
-│   └── REPRODUCIBILITY.md   # End-to-end reproduction guide
-├── tests/                   # Core loss smoke and gradient tests
-├── environment.yml
-├── requirements.txt
-└── pyproject.toml
-```
-
-Each benchmark directory contains its own `configs/`, `splits/`, and `src/` folders. Raw data, preprocessed caches, checkpoints, and training outputs are intentionally excluded.
+</details>
 
 ## Installation
 
@@ -104,54 +132,73 @@ Each benchmark directory contains its own `configs/`, `splits/`, and `src/` fold
 git clone https://github.com/Wu-beining/MKC-Loss.git
 cd MKC-Loss
 
-conda env create -f environment.yml
-conda activate mkc-loss
+conda create -n mkc python=3.9 -y
+conda activate mkc
 pip install -e .
 ```
 
-For a CUDA build, install the PyTorch wheel matching your CUDA runtime before `pip install -e .`.
+Install a [PyTorch build](https://pytorch.org/get-started/locally/) matching your CUDA runtime before the final command when GPU acceleration is required. A complete environment is also available in [`environment.yml`](environment.yml).
 
-Verify the standalone implementation:
+Verify the installation:
 
 ```bash
 python -m mkc_loss
+```
+
+For development and unit tests:
+
+```bash
+pip install -e ".[test]"
 pytest -q
 ```
 
-## Quick Start
+## Quick Usage
+
+Adding MKC to an existing training loop requires only the loss import, construction, and call:
 
 ```python
-import torch
 from mkc_loss import MKCLoss2D
 
-logits = torch.randn(2, 2, 256, 256, requires_grad=True)
-target = torch.zeros(2, 256, 256, dtype=torch.long)
-target[:, 126:130, 32:224] = 1
-
-criterion = MKCLoss2D(
-    num_classes=2,
-    alpha=1.0,
-    gamma=0.05,
-    beta=0.02,
-    kernel_type="cauchy",
-)
-
-loss, statistics = criterion(logits, target)
+criterion = MKCLoss2D(num_classes=2, gamma=0.05, beta=0.02)
+loss, stats = criterion(logits, target)
 loss.backward()
-print(loss.item(), statistics)
 ```
 
-`MKCLoss3D` uses the same API with logits shaped `[N, C, D, H, W]`. For large 3D volumes, use the included cache-precomputation scripts so skeleton and CTM construction is performed offline.
+For volumetric segmentation, replace `MKCLoss2D` with `MKCLoss3D`; the rest of the API is unchanged.
 
-## Reproducing an Experiment
+## Supported APIs
 
-All dataset paths in YAML files use the `MKC_DATA_ROOT` environment variable:
+```text
+MKCLoss
+├── MKCLoss2D
+└── MKCLoss3D
+```
+
+| API | Logits | Target |
+|---|---|---|
+| `MKCLoss2D` | `[N, C, H, W]` | `[N, H, W]` or `[N, 1, H, W]` |
+| `MKCLoss3D` | `[N, C, D, H, W]` | `[N, D, H, W]` or `[N, 1, D, H, W]` |
+
+Both APIs support binary or multi-class logits, optional class weights, background exclusion, configurable CDPF kernels, and cached label-side geometry. See [`mkc_loss/loss.py`](mkc_loss/loss.py) for the complete constructor interface.
+
+## Reproducibility
+
+This repository includes:
+
+- ✅ dataset protocols and fixed case-level splits;
+- ✅ training configurations for all reported tasks;
+- ✅ training, inference, and evaluation code;
+- ✅ standalone 2D and 3D unit tests;
+- ✅ forward, backward, and gradient checks in CI;
+- ✅ data-independent installation and smoke tests.
+
+Dataset paths are configured through one environment variable:
 
 ```bash
 export MKC_DATA_ROOT=/absolute/path/to/datasets
 ```
 
-Example: DeepCrack 2D training
+Example 2D run:
 
 ```bash
 cd experiments/2d/deepcrack
@@ -159,7 +206,7 @@ python src/train.py \
   --config configs/formal_deepcrack_unet_mkc_g0.05_b0.02.yaml
 ```
 
-Example: ATM22 3D training
+Example 3D run with offline geometry caching:
 
 ```bash
 cd experiments/3d/atm22
@@ -170,11 +217,28 @@ python src/train.py \
   --fold 0
 ```
 
-See [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) for the common workflow, evaluation commands, and reproducibility notes.
+See the full [reproducibility guide](docs/REPRODUCIBILITY.md) for cross-validation, evaluation, hardware-sensitive behavior, and configuration details.
+
+## Repository Structure
+
+```text
+MKC-Loss/
+├── mkc_loss/                # Standalone 2D/3D MKC implementation
+├── experiments/
+│   ├── 2d/                 # Seven 2D benchmark projects
+│   └── 3d/                 # Six datasets, eight 3D tasks
+├── assets/                  # Project identity and paper figures
+├── docs/                    # Dataset and reproducibility guides
+├── tests/                   # Core loss and gradient tests
+├── environment.yml
+└── pyproject.toml
+```
+
+Raw data, preprocessed caches, checkpoints, and training outputs are intentionally excluded from version control.
 
 ## Citation
 
-The BibTeX entry will be added after the paper becomes publicly available. If this repository is useful to your research, please cite the paper title above and link to this repository in the meantime.
+If MKC-Loss is useful for your research, please cite the paper after it becomes publicly available. The complete BibTeX entry will be added after publication.
 
 ## License and Acknowledgements
 
